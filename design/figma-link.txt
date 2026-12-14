@@ -1,0 +1,6 @@
+Figma UI/UX Design File:
+https://www.figma.com/design/sERU1AFmlYTVMXQxSyovu7/Untitled?node-id=0-1&p=f&t=o70YwzsVOrcXKfZP-0
+
+Note from README.md:
+- Five frames present; prototype connections still need review in Figma (requires authenticated Figma editor access).
+- Exported screenshots of the implemented application surfaces and design checklist are saved in design/figma/ and design/figma-review.md.

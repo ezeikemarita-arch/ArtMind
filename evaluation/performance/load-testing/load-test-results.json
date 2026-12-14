@@ -1,0 +1,13 @@
+{
+  "concurrent_users": 50,
+  "total_requests": 50,
+  "wall_time_s": 6.347,
+  "rps": 7.88,
+  "avg_ms": 4003.3,
+  "p50_ms": 4042.3,
+  "p95_ms": 5298.3,
+  "max_ms": 6294.7,
+  "status_counts": {
+    "200": 50
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "runAt": "2026-12-13T14:37:40.471Z",
+  "cases": 30,
+  "parserPasses": 30,
+  "firstResultCases": 29,
+  "firstResultMatches": 29,
+  "structuredFirstResultRate": 1,
+  "suggestionCases": 1,
+  "suggestionMatches": 1,
+  "structuredCaseCoverageRate": 1,
+  "noResultCases": 1,
+  "expectedNoResultPasses": 1,
+  "results": [
+    {
+      "id": "q01",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Composition with Red, Yellow, and Blue",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q02",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Sunny Autumn Day",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q03",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Flowers in a Glass",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q04",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Still Life",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q05",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "The Red Kerchief",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q06",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Noah:  The Eve of the Deluge",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q07",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Composition with Red, Yellow, and Blue",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q08",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "View of Schroon Mountain, Essex County, New York, After a Storm",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q09",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Rocky, Wooded Landscape with a Dell and Weir",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q10",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Sunny Autumn Day",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q11",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Spring Flowers",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q12",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Flowers in a Glass",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q13",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Vase of Flowers",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q14",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "White Flower",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q15",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Susanna Anderson Rose",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q16",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Still Life",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q17",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Still Life with Sweets",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q18",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Still Life with Rayfish",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q19",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Portrait of a Woman",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q20",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "The Red Kerchief",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q21",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Portrait of Agostino Barbarigo",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q22",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Adeline Ravoux",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q23",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Altarpiece with The Passion of Christ",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q24",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Noah:  The Eve of the Deluge",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q25",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "The Orange Christ",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q26",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Sunny Autumn Day",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q27",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "White Flower",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q28",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "The Orange Christ",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q29",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": true,
+      "suggestionMatch": false,
+      "noResultMatch": false,
+      "title": "Sunny Autumn Day",
+      "suggestionTitle": null
+    },
+    {
+      "id": "q30",
+      "parserMatch": true,
+      "correctionMatch": true,
+      "firstResultMatch": false,
+      "suggestionMatch": true,
+      "noResultMatch": true,
+      "title": null,
+      "suggestionTitle": "Sunny Autumn Day"
+    }
+  ],
+  "note": "Structured filter consistency and relaxed-filter suggestion coverage; not a human-rated semantic relevance study."
+}

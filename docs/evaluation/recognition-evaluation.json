@@ -1,0 +1,859 @@
+{
+  "runAt": "2026-12-11T02:53:55.668Z",
+  "dataset": "Current seeded ArtMind catalogue; labels are the application's stored category/style metadata.",
+  "categorySamples": 30,
+  "categoryTop1Matches": 15,
+  "categoryTop1Accuracy": 0.5,
+  "categoryTop1Target70PercentMet": false,
+  "categoryTop3Matches": 26,
+  "categoryTop3Accuracy": 0.8667,
+  "categoryTop3Target85PercentMet": true,
+  "supportedStyleSamples": 19,
+  "styleTop3Matches": 18,
+  "styleTop3Accuracy": 0.9474,
+  "results": [
+    {
+      "case": 1,
+      "expectedCategory": "Nature",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Abstract"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": false,
+      "styleEvaluated": false,
+      "paintingId": "effb5a77-e1d7-4889-b972-bdf9037a0c91",
+      "title": "Still Life"
+    },
+    {
+      "case": 2,
+      "expectedCategory": "Religious",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Romanticism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Baroque"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "95d2067c-85fa-42d5-bd97-029b606e1d78",
+      "title": "Noah:  The Eve of the Deluge",
+      "styleTop1Match": true
+    },
+    {
+      "case": 3,
+      "expectedCategory": "Flower",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Baroque",
+      "topStyles": [
+        "Baroque",
+        "Romanticism",
+        "Renaissance"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "dd919d8c-5a65-4162-9d98-5f8c74c042e7",
+      "title": "Flowers in a Glass",
+      "styleTop1Match": true
+    },
+    {
+      "case": 4,
+      "expectedCategory": "Abstract",
+      "predictedCategory": "Abstract",
+      "topCategories": [
+        "Abstract",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "7e4af676-4d0c-40b4-853e-1a87f3c025dd",
+      "title": "Composition with Red, Yellow, and Blue"
+    },
+    {
+      "case": 5,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "72b58d53-0f4c-4aa4-9df5-c9f95f3fcf81",
+      "title": "Sunny Autumn Day"
+    },
+    {
+      "case": 6,
+      "expectedCategory": "Religious",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Abstract",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": false,
+      "styleEvaluated": false,
+      "paintingId": "e10514ef-68a9-4231-b88c-a206fc2a1693",
+      "title": "The Orange Christ"
+    },
+    {
+      "case": 7,
+      "expectedCategory": "Flower",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "693fbbc7-4064-467b-a535-7fd46ff2644b",
+      "title": "White Flower"
+    },
+    {
+      "case": 8,
+      "expectedCategory": "Religious",
+      "predictedCategory": "Religious",
+      "topCategories": [
+        "Religious",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "676982d5-4575-4049-a380-386b7f773d7a",
+      "title": "Altarpiece with The Passion of Christ"
+    },
+    {
+      "case": 9,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Impressionism",
+      "topStyles": [
+        "Impressionism",
+        "Realism",
+        "Romanticism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "f51e7e2e-2b31-451a-90e1-b426c8f8e29a",
+      "title": "The Red Kerchief",
+      "styleTop1Match": true
+    },
+    {
+      "case": 10,
+      "expectedCategory": "Flower",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "0c26930f-7716-4cdd-8a97-be4e27eeba4b",
+      "title": "Susanna Anderson Rose"
+    },
+    {
+      "case": 11,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Realism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Baroque"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "6006d4b9-e047-4ba1-8441-9954a23f9790",
+      "title": "Rocky, Wooded Landscape with a Dell and Weir",
+      "styleTop1Match": false
+    },
+    {
+      "case": 12,
+      "expectedCategory": "Religious",
+      "predictedCategory": "Religious",
+      "topCategories": [
+        "Religious",
+        "Figurative",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "a1f72e43-7d83-4af6-b223-0f43bd3dfaf0",
+      "title": "Madonna of Humility"
+    },
+    {
+      "case": 13,
+      "expectedCategory": "Flower",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Abstract"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "6205b5de-12c7-4291-bbab-0a174cc6668d",
+      "title": "Vase of Flowers"
+    },
+    {
+      "case": 14,
+      "expectedCategory": "Nature",
+      "predictedCategory": "Religious",
+      "topCategories": [
+        "Religious",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Realism",
+      "topStyles": [
+        "Realism",
+        "Baroque",
+        "Renaissance"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "cc484d98-65d0-491d-9d20-00828ed0a3af",
+      "title": "Still Life with Fish, Bread, and Kettle",
+      "styleTop1Match": true
+    },
+    {
+      "case": 15,
+      "expectedCategory": "Nature",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Religious"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Baroque",
+      "topStyles": [
+        "Baroque",
+        "Realism",
+        "Renaissance"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "3b875274-6374-468e-bfc0-9ff70fe1bd48",
+      "title": "Still Life with Sweets",
+      "styleTop1Match": true
+    },
+    {
+      "case": 16,
+      "expectedCategory": "Nature",
+      "predictedCategory": "Nature",
+      "topCategories": [
+        "Nature",
+        "Religious",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Realism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Baroque"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "0aa5ed52-f9fc-4ea4-b55b-8defaa0f1b8c",
+      "title": "Still Life with Herrings",
+      "styleTop1Match": false
+    },
+    {
+      "case": 17,
+      "expectedCategory": "Flower",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Landscape"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Impressionism",
+      "topStyles": [
+        "Romanticism",
+        "Baroque",
+        "Realism"
+      ],
+      "styleTop3Match": false,
+      "paintingId": "b45905c2-df13-4a0c-83c1-8c4c3d9836df",
+      "title": "Spring Flowers",
+      "styleTop1Match": false
+    },
+    {
+      "case": 18,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Figurative"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Romanticism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Impressionism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "36716f20-488f-427e-92d4-777a05390a70",
+      "title": "View of Schroon Mountain, Essex County, New York, After a Storm",
+      "styleTop1Match": true
+    },
+    {
+      "case": 19,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "2d0e4a26-c3df-4e55-a293-2d08ee40710f",
+      "title": "Banks of the Oise at Dawn"
+    },
+    {
+      "case": 20,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": false,
+      "paintingId": "4a3e7017-9617-4793-abb0-e605abeb758e",
+      "title": "Seascape"
+    },
+    {
+      "case": 21,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Nature",
+        "Landscape"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": false,
+      "styleEvaluated": true,
+      "expectedStyle": "Baroque",
+      "topStyles": [
+        "Baroque",
+        "Realism",
+        "Romanticism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "d86d3daa-11cf-43b3-881a-aae6a43639c4",
+      "title": "Portrait of a Woman",
+      "styleTop1Match": true
+    },
+    {
+      "case": 22,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Nature",
+      "topCategories": [
+        "Nature",
+        "Landscape",
+        "Religious"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Romanticism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Surrealism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "06554061-e19f-47b2-808f-16c43e1453d9",
+      "title": "Twilight in the Wilderness",
+      "styleTop1Match": true
+    },
+    {
+      "case": 23,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Impressionism",
+      "topStyles": [
+        "Impressionism",
+        "Expressionism",
+        "Realism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "80b5a9c6-790d-4a78-a2a6-7493167a5704",
+      "title": "Frieze of Dancers",
+      "styleTop1Match": true
+    },
+    {
+      "case": 24,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Impressionism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Impressionism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "01783fc4-e4a4-45d1-809e-2d8cab829abd",
+      "title": "Portrait of Dora Wheeler",
+      "styleTop1Match": false
+    },
+    {
+      "case": 25,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Religious"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Baroque",
+      "topStyles": [
+        "Baroque",
+        "Realism",
+        "Romanticism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "df789054-2238-4db0-ad3a-1f99ed250a32",
+      "title": "Portrait of Tieleman Roosterman",
+      "styleTop1Match": true
+    },
+    {
+      "case": 26,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Flower",
+      "topCategories": [
+        "Flower",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Post-Impressionism",
+      "topStyles": [
+        "Expressionism",
+        "Post-Impressionism",
+        "Impressionism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "aba50455-0fb7-4513-9a89-e911f3ae88d7",
+      "title": "Adeline Ravoux",
+      "styleTop1Match": false
+    },
+    {
+      "case": 27,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Religious",
+      "topCategories": [
+        "Religious",
+        "Figurative",
+        "Landscape"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Renaissance",
+      "topStyles": [
+        "Baroque",
+        "Renaissance",
+        "Realism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "037ba1ee-de2b-4f63-8665-30d7d0797b23",
+      "title": "Portrait of Agostino Barbarigo",
+      "styleTop1Match": false
+    },
+    {
+      "case": 28,
+      "expectedCategory": "Figurative",
+      "predictedCategory": "Religious",
+      "topCategories": [
+        "Religious",
+        "Figurative",
+        "Nature"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Renaissance",
+      "topStyles": [
+        "Renaissance",
+        "Baroque",
+        "Romanticism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "d00c3061-f982-48b4-82d7-b3c4f2fcdd33",
+      "title": "Portrait of a Man, Possibly Girolamo Rosati",
+      "styleTop1Match": true
+    },
+    {
+      "case": 29,
+      "expectedCategory": "Nature",
+      "predictedCategory": "Figurative",
+      "topCategories": [
+        "Figurative",
+        "Flower",
+        "Abstract"
+      ],
+      "categoryTop1Match": false,
+      "categoryTop3Match": false,
+      "styleEvaluated": true,
+      "expectedStyle": "Expressionism",
+      "topStyles": [
+        "Expressionism",
+        "Realism",
+        "Surrealism"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "295ba53e-f5ff-4292-a053-ea9cc00ad035",
+      "title": "Still Life with Rayfish",
+      "styleTop1Match": true
+    },
+    {
+      "case": 30,
+      "expectedCategory": "Landscape",
+      "predictedCategory": "Landscape",
+      "topCategories": [
+        "Landscape",
+        "Nature",
+        "Flower"
+      ],
+      "categoryTop1Match": true,
+      "categoryTop3Match": true,
+      "styleEvaluated": true,
+      "expectedStyle": "Realism",
+      "topStyles": [
+        "Romanticism",
+        "Realism",
+        "Baroque"
+      ],
+      "styleTop3Match": true,
+      "paintingId": "db1b585a-becf-422b-9263-01ace5344343",
+      "title": "Low Waterfall in a Wooded Landscape with a Dead Beech Tree",
+      "styleTop1Match": false
+    }
+  ],
+  "limitations": [
+    "This small catalogue sample is not an independent held-out dataset.",
+    "Category and style labels are the application's stored metadata, not an external adjudicated benchmark.",
+    "Relative CLIP match scores are not calibrated probabilities."
+  ],
+  "categoryConfusionMatrix": {
+    "Abstract": {
+      "Abstract": 1,
+      "Landscape": 0,
+      "Flower": 0,
+      "Nature": 0,
+      "Figurative": 0,
+      "Religious": 0
+    },
+    "Landscape": {
+      "Abstract": 0,
+      "Landscape": 6,
+      "Flower": 0,
+      "Nature": 1,
+      "Figurative": 0,
+      "Religious": 0
+    },
+    "Flower": {
+      "Abstract": 0,
+      "Landscape": 0,
+      "Flower": 5,
+      "Nature": 0,
+      "Figurative": 0,
+      "Religious": 0
+    },
+    "Nature": {
+      "Abstract": 0,
+      "Landscape": 0,
+      "Flower": 2,
+      "Nature": 1,
+      "Figurative": 1,
+      "Religious": 1
+    },
+    "Figurative": {
+      "Abstract": 0,
+      "Landscape": 0,
+      "Flower": 6,
+      "Nature": 0,
+      "Figurative": 0,
+      "Religious": 2
+    },
+    "Religious": {
+      "Abstract": 0,
+      "Landscape": 2,
+      "Flower": 0,
+      "Nature": 0,
+      "Figurative": 0,
+      "Religious": 2
+    }
+  },
+  "styleTop1Matches": 12,
+  "styleTop1Accuracy": 0.6316,
+  "styleTop1Target70PercentMet": false,
+  "styleTop3Target85PercentMet": true,
+  "styleConfusionMatrix": {
+    "Impressionism": {
+      "Impressionism": 2,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 2,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Abstract": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Realism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 1,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 3,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Expressionism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 1,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Folk Art": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Cubism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Surrealism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Baroque": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 4,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Renaissance": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 1,
+      "Renaissance": 1,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Romanticism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 3,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Post-Impressionism": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 1,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    },
+    "Pop Art": {
+      "Impressionism": 0,
+      "Abstract": 0,
+      "Realism": 0,
+      "Expressionism": 0,
+      "Folk Art": 0,
+      "Cubism": 0,
+      "Surrealism": 0,
+      "Baroque": 0,
+      "Renaissance": 0,
+      "Romanticism": 0,
+      "Post-Impressionism": 0,
+      "Pop Art": 0,
+      "Other": 0
+    }
+  }
+}

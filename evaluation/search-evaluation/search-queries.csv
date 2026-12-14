@@ -1,0 +1,31 @@
+query_id,dimension,query,expected_result
+Q01,Category,Show me abstract paintings,Abstract artwork
+Q02,Combined (Medium + Category),Find oil paintings of nature,Nature paintings using oil medium
+Q03,Color,Show blue paintings,Paintings dominated by blue
+Q04,Combined (Era/Style + Category),Find modern landscape paintings,Modern/recent landscape artwork
+Q05,Category,Show religious paintings,Religious artwork
+Q06,Combined (Medium + Category),Find watercolor flower paintings,Flower paintings using watercolour (or relaxed flower suggestions if none in seed)
+Q07,Color Group,Show paintings with warm colours,Artwork with warm colour palettes (red/orange/yellow/gold)
+Q08,Subject,Find paintings of mountains,Mountain landscape artwork
+Q09,Category,Show figurative paintings,Figurative / portrait artwork
+Q10,Subject / Theme,Find paintings with sunset themes,Sunset or twilight-themed artwork
+Q11,Combined (Category + Style),Show Impressionism flower paintings,Impressionist flower paintings
+Q12,Combined (Category + Style),Find Baroque figurative paintings,Baroque figurative/portrait paintings
+Q13,Combined (Category + Style),Show Romanticism landscape paintings,Romantic landscape paintings
+Q14,Combined (Category + Style),Find Renaissance figurative paintings,Renaissance portraits/figurative works
+Q15,Style,Find De Stijl paintings,De Stijl geometric abstract paintings
+Q16,Combined (Medium + Surface + Category),Show oil landscape paintings on canvas,Oil-on-canvas landscapes
+Q17,Combined (Medium + Surface),Show oil paintings on wood,Oil-on-wood panel paintings
+Q18,Combined (Style + Category + Color),Show modern abstract paintings with blue color themes,Abstract/De Stijl painting with blue theme
+Q19,Natural Language / Synonym,Show me floral pictures,Flower paintings (synonym handling for floral and pictures)
+Q20,Natural Language / Synonym,Find portraits in oil,Figurative portrait paintings in oil
+Q21,Subject,Show still life paintings,Nature/still life paintings
+Q22,Subject,Find seascape or coastal paintings,Ocean/seascape landscape paintings
+Q23,Color,Find green landscape paintings,Landscape paintings with green palette
+Q24,Color,Show red paintings,Paintings with dominant red tones
+Q25,Typo Tolerance,Show landscap paintings,Landscape paintings with 1-char typo corrected
+Q26,Typo Tolerance,Find watercolur landscape paintings,Watercolour landscape (typo corrected + relaxed landscape suggestion)
+Q27,Negation / Contradiction,Show abstract but not abstract paintings,Contradiction warning or safe error guidance
+Q28,Negation,Find oil paintings excluding religious,Oil paintings (with exclusion notice if exclusions unsupported)
+Q29,Natural Language / Artist,Paintings by Claude Monet or Impressionist masters,Paintings matching artist/style intent
+Q30,Ambiguous Query,Show me something nice for my wall,Graceful handling (either suggestions or helpful refinement prompt)

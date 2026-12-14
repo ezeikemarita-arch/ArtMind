@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1280" role="img" aria-labelledby="title description">
+  <title id="title">ArtMind data flow diagram</title>
+  <desc id="description">Level 1 data flow diagram for the ArtMind browser client, Express API, internal Flask AI service, Neon PostgreSQL, image ingestion and delivery, analytics, and email reset flow.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52766d"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #203832; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+      .subtitle { font-size: 16px; fill: #60736d; }
+      .zone-title { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; fill: #58746b; }
+      .node-title { font-size: 18px; font-weight: 700; }
+      .node-copy { font-size: 14px; fill: #52665f; }
+      .route { font-size: 12px; font-weight: 600; fill: #39716a; }
+      .label { font-size: 12px; font-weight: 700; fill: #52766d; }
+      .note { font-size: 13px; fill: #52665f; }
+      .entity { fill: #e7eef7; stroke: #91a8c0; stroke-width: 1.5; }
+      .process { fill: #fffefa; stroke: #99b4a8; stroke-width: 1.5; }
+      .store { fill: #fff2d6; stroke: #d7ad59; stroke-width: 1.7; }
+      .cache { fill: #f0ebf7; stroke: #a99ac2; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #64877d; stroke-width: 2; marker-end: url(#arrow); }
+      .flow-both { fill: none; stroke: #64877d; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow); }
+      .flow-dashed { fill: none; stroke: #8d9f99; stroke-width: 1.8; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1280" fill="#f7f6f1"/>
+  <text class="title" x="64" y="70">ArtMind data flow diagram</text>
+  <text class="subtitle" x="64" y="102">Level 1 view of requests, AI processing, persistence, image handling, and external integrations</text>
+
+  <g transform="translate(1180 48)">
+    <rect class="entity" x="0" y="0" width="115" height="32" rx="4"/>
+    <text class="note" x="14" y="21">External</text>
+    <rect class="process" x="134" y="0" width="115" height="32" rx="9"/>
+    <text class="note" x="148" y="21">Process</text>
+    <path class="store" d="M268 7 C268 2 279 0 297 0 H365 C383 0 394 2 394 7 V25 C394 30 383 32 365 32 H297 C279 32 268 30 268 25 Z"/>
+    <text class="note" x="289" y="21">Data store</text>
+    <path class="flow" d="M414 16 H456"/>
+    <text class="note" x="467" y="21">Flow</text>
+  </g>
+
+  <rect x="30" y="155" width="325" height="630" rx="22" fill="#edf3ee"/>
+  <rect x="375" y="155" width="840" height="630" rx="22" fill="#f1eee5"/>
+  <rect x="1235" y="155" width="535" height="630" rx="22" fill="#eaf0f6"/>
+  <text class="zone-title" x="58" y="188">CLIENT / PUBLIC EDGE</text>
+  <text class="zone-title" x="405" y="188">APPLICATION SERVICES</text>
+  <text class="zone-title" x="1265" y="188">MANAGED DATA STORE</text>
+
+  <path class="flow-both" d="M585 300 V225 H1515 V265"/>
+  <text class="label" x="894" y="214">Express app role: catalogue, account, activity, and image reads/writes</text>
+
+  <path class="flow" d="M310 380 H410"/>
+  <text class="label" x="311" y="362">Requests</text>
+  <path class="flow" d="M410 465 H310"/>
+  <text class="label" x="311" y="484">Responses</text>
+
+  <path class="flow" d="M750 380 H845"/>
+  <text class="label" x="757" y="362">Task input</text>
+  <path class="flow" d="M845 465 H750"/>
+  <text class="label" x="757" y="484">AI results</text>
+
+  <path class="flow-both" d="M1115 440 H1300"/>
+  <text class="label" x="1123" y="419">Read-only catalogue queries / rows</text>
+
+  <path class="flow" d="M760 965 H1260 V540 H1300"/>
+  <text class="label" x="892" y="948">Seed import: metadata and approved image bytes</text>
+
+  <path class="flow" d="M320 965 H420"/>
+  <text class="label" x="322" y="947">CC0 records + images</text>
+
+  <path class="flow" d="M410 530 H390 V1120 H920"/>
+  <text class="label" x="422" y="1110">Password-reset email</text>
+  <path class="flow" d="M1170 1120 H1360"/>
+  <text class="label" x="1180" y="1102">Reset link</text>
+
+  <path class="flow-dashed" d="M320 1160 H350 V745 H980 V695"/>
+  <text class="label" x="467" y="730">Model weights only; downloaded on first use</text>
+
+  <rect class="entity" x="60" y="300" width="250" height="270" rx="8"/>
+  <text class="route" x="82" y="329">EXTERNAL ENTITY</text>
+  <text class="node-title" x="82" y="359">Visitor / admin</text>
+  <text class="node-title" x="82" y="382">React + Vite browser</text>
+  <text class="node-copy" x="82" y="416">Sends search, auth, chat,</text>
+  <text class="node-copy" x="82" y="438">dashboard, and admin requests.</text>
+  <text class="node-copy" x="82" y="472">Uploads images as multipart data.</text>
+  <text class="node-copy" x="82" y="506">Receives catalogue JSON, images,</text>
+  <text class="node-copy" x="82" y="528">AI results, and document exports.</text>
+  <text class="node-copy" x="82" y="552">Analytics events only after consent;</text>
+  <text class="node-copy" x="82" y="570">event payloads omit search text.</text>
+
+  <rect class="process" x="410" y="300" width="340" height="260" rx="16"/>
+  <text class="route" x="434" y="329">PROCESS 1</text>
+  <text class="node-title" x="434" y="359">Express REST API</text>
+  <text class="node-copy" x="434" y="393">Public API edge; browser does not</text>
+  <text class="node-copy" x="434" y="415">connect directly to Neon or Flask.</text>
+  <text class="node-copy" x="434" y="449">Search, paintings, auth, favorites,</text>
+  <text class="node-copy" x="434" y="471">dashboard, recommendations, events.</text>
+  <text class="node-copy" x="434" y="505">Validates uploads in memory; relays</text>
+  <text class="node-copy" x="434" y="527">AI tasks and serves stored images.</text>
+  <text class="node-copy" x="434" y="551">Sets an HTTP-only JWT cookie.</text>
+
+  <rect class="process" x="845" y="315" width="270" height="220" rx="16"/>
+  <text class="route" x="869" y="344">PROCESS 2 · INTERNAL</text>
+  <text class="node-title" x="869" y="374">Flask AI service</text>
+  <text class="node-copy" x="869" y="408">CLIP: image recognition and</text>
+  <text class="node-copy" x="869" y="430">admin tag suggestions.</text>
+  <text class="node-copy" x="869" y="464">Flan-T5: painting summaries.</text>
+  <text class="node-copy" x="869" y="488">Catalogue-grounded chat.</text>
+  <text class="node-copy" x="869" y="512">Uploaded images are processed in</text>
+  <text class="node-copy" x="869" y="532">memory, not retained by Flask.</text>
+
+  <path class="cache" d="M845 610 C845 596 905 585 980 585 C1055 585 1115 596 1115 610 V670 C1115 684 1055 695 980 695 C905 695 845 684 845 670 Z"/>
+  <ellipse cx="980" cy="610" rx="135" ry="25" fill="#f0ebf7" stroke="#a99ac2" stroke-width="1.5"/>
+  <text class="node-title" x="980" y="640" text-anchor="middle">Local model cache</text>
+  <text class="node-copy" x="980" y="664" text-anchor="middle">CLIP and Flan-T5 weights</text>
+  <path class="flow" d="M980 585 V535"/>
+
+  <path class="store" d="M1300 285 C1300 268 1320 260 1350 260 H1670 C1700 260 1720 268 1720 285 V630 C1720 647 1700 655 1670 655 H1350 C1320 655 1300 647 1300 630 Z"/>
+  <path d="M1300 285 C1300 302 1320 310 1350 310 H1670 C1700 310 1720 302 1720 285" fill="none" stroke="#d7ad59" stroke-width="1.5"/>
+  <path d="M1300 630 C1300 613 1320 605 1350 605 H1670 C1700 605 1720 613 1720 630" fill="none" stroke="#d7ad59" stroke-width="1.5"/>
+  <text class="route" x="1330" y="344">DATA STORE</text>
+  <text class="node-title" x="1330" y="374">Neon PostgreSQL</text>
+  <text class="node-copy" x="1330" y="410">Catalogue: artists, paintings, tags,</text>
+  <text class="node-copy" x="1330" y="432">embeddings, and cached summaries.</text>
+  <text class="node-copy" x="1330" y="466">Images: painting_images bytes (BYTEA)</text>
+  <text class="node-copy" x="1330" y="488">and MIME type; served through Express.</text>
+  <text class="node-copy" x="1330" y="522">Accounts: users, password hashes,</text>
+  <text class="node-copy" x="1330" y="544">favorites, views, consented events.</text>
+  <text class="node-copy" x="1330" y="578">Chat: sessions and messages.</text>
+  <text class="node-copy" x="1330" y="602">uploads: result JSON only, memory:// ref,</text>
+  <text class="node-copy" x="1330" y="624">expires after 24 hours; no image bytes.</text>
+
+  <rect class="entity" x="60" y="920" width="260" height="90" rx="8"/>
+  <text class="route" x="82" y="948">EXTERNAL SOURCE</text>
+  <text class="node-title" x="82" y="980">Cleveland Museum API</text>
+  <text class="node-copy" x="82" y="1000">Open Access metadata + CC0 images</text>
+
+  <rect class="process" x="420" y="920" width="340" height="90" rx="16"/>
+  <text class="route" x="444" y="948">SETUP / SEED PROCESS</text>
+  <text class="node-title" x="444" y="980">db/seed.js</text>
+  <text class="node-copy" x="555" y="980">Imports approved records and images</text>
+
+  <rect class="entity" x="920" y="1080" width="250" height="80" rx="8"/>
+  <text class="route" x="942" y="1108">EXTERNAL SERVICE</text>
+  <text class="node-title" x="942" y="1138">SMTP mail relay</text>
+
+  <rect class="entity" x="1360" y="1080" width="260" height="80" rx="8"/>
+  <text class="route" x="1382" y="1108">EXTERNAL ENTITY</text>
+  <text class="node-title" x="1382" y="1138">Visitor mailbox</text>
+
+  <rect class="entity" x="60" y="1120" width="260" height="80" rx="8"/>
+  <text class="route" x="82" y="1148">EXTERNAL MODEL HOST</text>
+  <text class="node-title" x="82" y="1178">Hugging Face Hub</text>
+
+  <rect x="375" y="1210" width="1395" height="42" rx="12" fill="#fffefa" stroke="#ccd9d1"/>
+  <text class="note" x="398" y="1236">Privacy and trust notes: analytics is consent-gated; the image finder stores result metadata only; Flask uses a separate read-only Neon role; browser API traffic goes through Express.</text>
+</svg>

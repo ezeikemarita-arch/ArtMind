@@ -1,0 +1,26 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "ArtMind API",
+			"type": "shell",
+			"command": "Set-Location server; npm.cmd run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "ArtMind AI Service",
+			"type": "shell",
+			"command": "Set-Location ai-service; .\\.venv\\Scripts\\python.exe -m flask --app src.app run --host 127.0.0.1 --port 5000",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "ArtMind Frontend",
+			"type": "shell",
+			"command": "Set-Location client; npm.cmd run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

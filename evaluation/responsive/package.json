@@ -1,0 +1,13 @@
+{
+  "name": "artmind-responsive-matrix",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cross-browser and tablet/mobile smoke matrix for ArtMind.",
+  "scripts": {
+    "matrix": "node run-matrix.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

@@ -1,0 +1,8 @@
+endpoint,type,samples,avg_ms,p50_ms,p95_ms,max_ms,error_rate_pct,timeout_rate_pct
+GET /api/paintings,API,8,622.4,612.7,716.0,716.0,0.0,0.0
+GET /api/paintings/facets,API,8,675.8,301.5,3263.0,3263.0,0.0,0.0
+POST /api/search/parse,API,8,275.9,265.1,310.0,310.0,0.0,0.0
+GET /api/recommendations,API,8,325.2,307.5,497.0,497.0,0.0,0.0
+POST /api/chat,AI,5,4922.8,4959.0,5176.0,5176.0,0.0,0.0
+POST /api/paintings/:id/summary,AI,3,327.1,316.8,416.2,416.2,0.0,0.0
+POST /api/recognition,AI,3,4703.2,4603.7,5113.8,5113.8,0.0,0.0

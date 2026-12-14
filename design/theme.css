@@ -1,0 +1,15 @@
+:root {
+  --artmind-color-primary: #bd593f;
+  --artmind-color-accent: #d78a56;
+  --artmind-color-background: #fff;
+  --artmind-color-surface: #fff;
+  --artmind-color-ink: #202124;
+  --artmind-color-muted: #666a70;
+  --artmind-color-border: #e5e6e8;
+  --artmind-font-body: "Inter", "Segoe UI", sans-serif;
+  --artmind-font-heading: "Inter", "Segoe UI", sans-serif;
+  --artmind-radius-panel: 0.65rem;
+  --artmind-shadow-panel: 0 0.75rem 2rem rgb(32 33 36 / 10%);
+}
+
+/* Map these tokens to Figma styles as the visual design is finalized. */

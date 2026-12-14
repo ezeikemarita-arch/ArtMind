@@ -1,0 +1,24 @@
+﻿[
+    {
+        "target":  "spa",
+        "url":  "http://127.0.0.1:5173/",
+        "spiderId":  null,
+        "spiderDone":  true,
+        "spiderStatus":  100,
+        "activeId":  null,
+        "activeDone":  true,
+        "activeStatus":  100,
+        "alerts":  6
+    },
+    {
+        "target":  "api",
+        "url":  "http://127.0.0.1:3000/api/paintings?limit=10",
+        "spiderId":  null,
+        "spiderDone":  true,
+        "spiderStatus":  100,
+        "activeId":  null,
+        "activeDone":  true,
+        "activeStatus":  100,
+        "alerts":  12
+    }
+]

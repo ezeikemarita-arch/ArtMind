@@ -1,0 +1,26 @@
+image_id,title,actual_category,predicted_category,category_score,top3_categories,category_top1_correct,category_top3_correct,predicted_style_top1,top3_styles,dominant_colors,low_confidence,latency_ms
+img_001,Morning Glory with Black,Abstract,Abstract,0.5599,Abstract | Flower | Figurative,Yes,Yes,Abstract,Abstract | Realism | Surrealism,#C0C5C4 | #CDD1CF | #D5D9D5 | #DDDFDB | #717575,False,19787.9
+img_002,Rock at Sea,Abstract,Abstract,0.5564,Abstract | Landscape | Religious,Yes,Yes,Surrealism,Surrealism | Romanticism | Abstract,#174253 | #181A2C | #366F78 | #0C253D | #1F2C47,False,3508.2
+img_003,Night Café,Abstract,Nature,0.9747,Nature | Figurative | Religious,No,No,Cubism,Cubism | Expressionism | Post-Impressionism,#62564D | #979892 | #313130 | #222525 | #4F3830,False,3964.5
+img_004,Still Life,Abstract,Nature,0.8766,Nature | Abstract | Figurative,No,Yes,Cubism,Cubism | Surrealism | Abstract,#10121D | #37251F | #4A443D | #6D654A | #A89F89,False,3586.5
+img_005,View of Florence,Landscape,Landscape,0.9992,Landscape | Figurative | Nature,Yes,Yes,Romanticism,Romanticism | Realism | Baroque,#9E948A | #3D2C16 | #BEB0A1 | #563E1A | #734D2E,False,3884.1
+img_006,Vale of Kashmir,Landscape,Landscape,0.9946,Landscape | Nature | Figurative,Yes,Yes,Romanticism,Romanticism | Realism | Impressionism,#231C15 | #493822 | #ACB7AF | #89887C | #C7C0AF,False,4095.0
+img_007,Prater Landscape,Landscape,Landscape,0.5787,Landscape | Nature | Figurative,Yes,Yes,Romanticism,Romanticism | Realism | Impressionism,#48532B | #273A20 | #7E7E43 | #C9C6A8 | #BBB798,False,3918.7
+img_008,"Landscape with a Windmill
+",Landscape,Nature,0.7686,Nature | Landscape | Figurative,No,Yes,Romanticism,Romanticism | Realism | Baroque,#B6BAB1 | #28251C | #8F9186 | #342E21 | #5B5947,False,3756.5
+img_009,Roses in a Vase,Flower,Flower,0.6461,Flower | Nature | Figurative,Yes,Yes,Realism,Realism | Impressionism | Romanticism,#584A2A | #2D2D21 | #543A24 | #5C5735 | #846B43,False,4504.9
+img_010,Roses in a Vase,Flower,Flower,0.9524,Flower | Nature | Figurative,Yes,Yes,Impressionism,Impressionism | Realism | Romanticism,#594219 | #2F1E0D | #342A13 | #776135 | #473112,False,6757.4
+img_011,Apple Blossoms,Flower,Nature,0.5924,Nature | Flower | Figurative,No,Yes,Realism,Realism | Baroque | Romanticism,#4B4532 | #322415 | #544C37 | #453826 | #867458,False,4191.9
+img_012,Still Life: Bouquet of Flowers Emerging from the Grass,Flower,Flower,0.9986,Flower | Nature | Religious,Yes,Yes,Folk Art,Folk Art | Baroque | Romanticism,#877455 | #874B3B | #A39E82 | #9B9170 | #CBC2B0,False,4094.4
+img_013,"Still-Life with Crayfish, Oysters, and Fruit",Nature,Nature,1.0,Nature | Flower | Figurative,Yes,Yes,Baroque,Baroque | Romanticism | Realism,#3C3227 | #473C2D | #2B2822 | #564936 | #827757,False,4809.4
+img_014,Still Life with Asparagus,Nature,Nature,0.9954,Nature | Figurative | Flower,Yes,Yes,Realism,Realism | Romanticism | Baroque,#2B240F | #231C09 | #4D462C | #211907 | #1C180A,False,4095.5
+img_015,Still Life with Cantaloupe,Nature,Nature,0.9999,Nature | Figurative | Abstract,Yes,Yes,Realism,Realism | Baroque | Romanticism,#3C281D | #453225 | #2C2019 | #664F3A | #86735C,False,4096.5
+img_016,The Large Plane Trees (Road Menders at Saint-Rémy),Nature,Figurative,0.4194,Figurative | Landscape | Nature,No,Yes,Post-Impressionism,Post-Impressionism | Impressionism | Realism,#74684C | #867E5F | #564937 | #939478 | #B4A67F,False,3989.0
+img_017,Portrait of Isabella Brant,Figurative,Figurative,0.9998,Figurative | Religious | Nature,Yes,Yes,Realism,Realism | Baroque | Romanticism,#352F24 | #151512 | #29251E | #9F8B6E | #534635,False,3889.1
+img_018,Paul Lafond and Alphonse Cherfils Examining a Painting,Figurative,Figurative,0.9792,Figurative | Abstract | Landscape,Yes,Yes,Impressionism,Impressionism | Post-Impressionism | Romanticism,#14110D | #0A0B0E | #221C0D | #69542E | #433218,False,3890.1
+img_019,Portrait of Lisa Colt Curtis,Figurative,Figurative,0.9962,Figurative | Religious | Flower,Yes,Yes,Realism,Realism | Romanticism | Impressionism,#60523A | #918168 | #211D13 | #413525 | #302A1D,False,4236.5
+img_020,Portrait of Machtelt Suijs,Figurative,Figurative,0.9092,Figurative | Religious | Nature,Yes,Yes,Baroque,Baroque | Renaissance | Realism,#0A0708 | #1C110F | #422A1E | #6D4D31 | #A88A70,False,3953.3
+img_021,Virgin and Child,Religious,Religious,0.9603,Religious | Figurative | Nature,Yes,Yes,Baroque,Baroque | Renaissance | Folk Art,#7B6451 | #4B3A35 | #734440 | #AA9890 | #907A6C,False,4093.0
+img_022,The Crucifixion of Saint Andrew,Religious,Religious,0.9777,Religious | Figurative | Abstract,Yes,Yes,Baroque,Baroque | Renaissance | Realism,#22140B | #130B05 | #312115 | #603F25 | #967757,False,3991.2
+img_023,The Annunciation,Religious,Religious,0.9822,Religious | Figurative | Nature,Yes,Yes,Romanticism,Romanticism | Baroque | Realism,#604F40 | #281F16 | #968A81 | #4C3728 | #352E25,False,4057.7
+img_024,Adoration of the Magi,Religious,Religious,0.9988,Religious | Figurative | Nature,Yes,Yes,Baroque,Baroque | Romanticism | Renaissance,#5D5547 | #373428 | #817764 | #B1A996 | #CEC7AD,False,3724.8

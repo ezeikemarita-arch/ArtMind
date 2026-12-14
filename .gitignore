@@ -1,0 +1,17 @@
+.env
+.env.local
+.env.*.local
+!.env.example
+node_modules/
+**/node_modules/
+dist/
+coverage/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+uploads/
+server/uploads/
+.DS_Store
+Thumbs.db

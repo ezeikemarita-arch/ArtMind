@@ -1,0 +1,98 @@
+﻿[
+    {
+        "table":  "artists",
+        "source":  29,
+        "restored":  29,
+        "match":  true
+    },
+    {
+        "table":  "chat_sessions",
+        "source":  56,
+        "restored":  56,
+        "match":  true
+    },
+    {
+        "table":  "collection_paintings",
+        "source":  27,
+        "restored":  27,
+        "match":  true
+    },
+    {
+        "table":  "collections",
+        "source":  6,
+        "restored":  6,
+        "match":  true
+    },
+    {
+        "table":  "events",
+        "source":  201,
+        "restored":  201,
+        "match":  true
+    },
+    {
+        "table":  "favorites",
+        "source":  13,
+        "restored":  13,
+        "match":  true
+    },
+    {
+        "table":  "messages",
+        "source":  112,
+        "restored":  112,
+        "match":  true
+    },
+    {
+        "table":  "painting_images",
+        "source":  30,
+        "restored":  30,
+        "match":  true
+    },
+    {
+        "table":  "painting_tags",
+        "source":  150,
+        "restored":  150,
+        "match":  true
+    },
+    {
+        "table":  "paintings",
+        "source":  30,
+        "restored":  30,
+        "match":  true
+    },
+    {
+        "table":  "password_reset_tokens",
+        "source":  1,
+        "restored":  1,
+        "match":  true
+    },
+    {
+        "table":  "pgmigrations",
+        "source":  5,
+        "restored":  5,
+        "match":  true
+    },
+    {
+        "table":  "tags",
+        "source":  29,
+        "restored":  29,
+        "match":  true
+    },
+    {
+        "table":  "uploads",
+        "source":  7,
+        "restored":  7,
+        "match":  true
+    },
+    {
+        "table":  "users",
+        "source":  9,
+        "restored":  9,
+        "match":  true
+    },
+    {
+        "table":  "views",
+        "source":  15,
+        "restored":  15,
+        "match":  true
+    }
+]

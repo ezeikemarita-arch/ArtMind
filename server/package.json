@@ -1,0 +1,39 @@
+{
+  "name": "artmind-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test",
+    "migrate:up": "node src/scripts/migrate.js up",
+    "migrate:down": "node src/scripts/migrate.js down",
+    "seed": "node ../db/seed.js",
+    "tag:catalogue": "node ./scripts/tag-catalogue.js",
+    "admin:promote": "node src/scripts/promote-admin.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "docx": "^9.5.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "file-type": "^21.3.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "node-pg-migrate": "^9.0.1",
+    "nodemailer": "^10.6.3",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.16.3",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,15 @@
+test_id,category,check,expected,actual,passed
+S01,Headers,Helmet X-Content-Type-Options: nosniff,nosniff,nosniff,PASS
+S02,Headers,Helmet X-Frame-Options present,SAMEORIGIN,SAMEORIGIN,PASS
+S03,AuthZ,Unauthenticated /api/dashboard blocked,401,401,PASS
+S04,AuthZ,Non-admin user blocked from /api/analytics/admin,403,403,PASS
+S05,AuthZ,Non-admin user blocked from POST /api/admin/paintings,403,403,PASS
+S06,SQLi,SQL injection in gallery search parameterized safely,200 with 0 items,"HTTP 200, total=0",PASS
+S07,XSS,XSS script tag sanitized in search parser,No raw <script> in text/filters,"HTTP 200 {""query"":""alert(1)"",""text"":""alert 1"",""filters"":{""category"":[],""color"":[],""medium"":[],""style"":[],""sur",PASS
+F01,AI Failure / Upload,Disguised non-image file (.jpg with MZ header) rejected,400,"HTTP 400 {""error"":""Upload a valid JPG, PNG, or WebP image.""}",PASS
+F02,AI Failure / Upload,Empty 0-byte image rejected cleanly,400,400,PASS
+F03,AI Failure / Upload,Oversized >5MB image rejected,413,413,PASS
+S08,Auth Security,Account locks on 6th attempt after 5 failed passwords,429 on 6th attempt,"[401, 401, 401, 401, 401, 429]",PASS
+F04,AI Failure / Service Down,Health endpoint reports degraded 503 when Flask AI service is stopped,503 with aiService unavailable,"HTTP 503 {""status"":""degraded"",""service"":""artmind-api"",""database"":""ok"",""aiService"":""unavailable""}",PASS
+F05,AI Failure / Service Down,Chat falls back cleanly to Express catalogue search when Flask is down,200 with fallback notice and paintings,"HTTP 200 answer=The AI service is unavailable, so I searched the catalogue directly. H paintings=4",PASS
+F06,AI Failure / Service Down,Image recognition returns friendly 503 error without crashing when Flask is down,503 friendly error,"HTTP 503 {""error"":""Image recognition is unavailable. Check that the AI service is running.""}",PASS

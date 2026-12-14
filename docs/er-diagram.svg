@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1370" role="img" aria-labelledby="title description">
+  <title id="title">ArtMind entity relationship diagram</title>
+  <desc id="description">Logical ER diagram for the ArtMind Neon PostgreSQL schema, with key fields, foreign keys, and relationship cardinalities.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #203832; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #60736d; }
+      .table { fill: #fffefa; stroke: #91a99e; stroke-width: 1.5; }
+      .table-head { fill: #e5eee8; }
+      .table-name { font-size: 18px; font-weight: 700; }
+      .field { font-size: 13px; fill: #465e55; }
+      .key { font-weight: 700; fill: #39716a; }
+      .section { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #58746b; }
+      .relation { font-size: 14px; fill: #304941; }
+      .note { font-size: 13px; fill: #60736d; }
+    </style>
+  </defs>
+  <rect width="1800" height="1370" fill="#f7f6f1"/>
+  <text class="title" x="55" y="65">ArtMind entity relationship diagram</text>
+  <text class="subtitle" x="55" y="96">Logical schema · Neon PostgreSQL · PK = primary key · FK = foreign key · nullable links are marked</text>
+
+  <g transform="translate(55 135)">
+    <rect class="table" width="370" height="210" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">users</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91">name, email UNIQUE</text>
+    <text class="field" x="16" y="114">password_hash, role (user/admin)</text>
+    <text class="field" x="16" y="137">created_at</text>
+    <text class="note" x="16" y="180">Referenced by user activity and ownership tables</text>
+  </g>
+  <g transform="translate(485 135)">
+    <rect class="table" width="370" height="210" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">artists</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91">name UNIQUE</text>
+    <text class="field" x="16" y="114">bio, era</text>
+    <text class="field" x="16" y="137">created_at</text>
+    <text class="note" x="16" y="180">One artist may have many paintings</text>
+  </g>
+  <g transform="translate(915 135)">
+    <rect class="table" width="420" height="255" rx="10"/>
+    <path class="table-head" d="M10 0 H410 Q420 0 420 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">paintings</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID · <tspan class="key">FK</tspan> artist_id → artists (nullable)</text>
+    <text class="field" x="16" y="91">title, year, description, ai_summary</text>
+    <text class="field" x="16" y="114">category, secondary_categories, style</text>
+    <text class="field" x="16" y="137">medium, surface, image_url</text>
+    <text class="field" x="16" y="160">dominant_colors, embedding vector(384)</text>
+    <text class="field" x="16" y="183">popularity, created_at, updated_at</text>
+    <text class="note" x="16" y="225">Central catalogue entity</text>
+  </g>
+  <g transform="translate(1395 135)">
+    <rect class="table" width="350" height="210" rx="10"/>
+    <path class="table-head" d="M10 0 H340 Q350 0 350 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">painting_images</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK/FK</tspan> painting_id → paintings</text>
+    <text class="field" x="16" y="91">image_data BYTEA</text>
+    <text class="field" x="16" y="114">content_type, created_at</text>
+    <text class="note" x="16" y="158">One image record per painting</text>
+    <text class="note" x="16" y="180">5 MiB limit; supported MIME types</text>
+  </g>
+
+  <g transform="translate(55 405)">
+    <rect class="table" width="370" height="190" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">favorites</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK/FK</tspan> user_id → users</text>
+    <text class="field" x="16" y="91"><tspan class="key">PK/FK</tspan> painting_id → paintings</text>
+    <text class="field" x="16" y="114">created_at</text>
+    <text class="note" x="16" y="158">Composite primary key prevents duplicates</text>
+  </g>
+  <g transform="translate(485 405)">
+    <rect class="table" width="370" height="210" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">views</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91"><tspan class="key">FK</tspan> user_id → users (nullable)</text>
+    <text class="field" x="16" y="114"><tspan class="key">FK</tspan> painting_id → paintings</text>
+    <text class="field" x="16" y="137">anon_id, viewed_at, duration_seconds</text>
+    <text class="note" x="16" y="180">Requires user_id or anon_id</text>
+  </g>
+  <g transform="translate(915 425)">
+    <rect class="table" width="420" height="190" rx="10"/>
+    <path class="table-head" d="M10 0 H410 Q420 0 420 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">events</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID · <tspan class="key">FK</tspan> user_id → users (nullable)</text>
+    <text class="field" x="16" y="91">anon_id, event_type, payload JSONB</text>
+    <text class="field" x="16" y="114">occurred_at</text>
+    <text class="note" x="16" y="158">Consent-gated aggregate events</text>
+  </g>
+  <g transform="translate(1395 405)">
+    <rect class="table" width="350" height="210" rx="10"/>
+    <path class="table-head" d="M10 0 H340 Q350 0 350 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">uploads</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91"><tspan class="key">FK</tspan> user_id → users (nullable)</text>
+    <text class="field" x="16" y="114">file_path, result JSONB</text>
+    <text class="field" x="16" y="137">expires_at, created_at</text>
+    <text class="note" x="16" y="180">Recognition metadata; no upload bytes</text>
+  </g>
+
+  <g transform="translate(55 680)">
+    <rect class="table" width="370" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">tags</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91">name UNIQUE</text>
+    <text class="field" x="16" y="114">source, confidence, created_at</text>
+    <text class="note" x="16" y="150">AI suggestions can be admin-reviewed</text>
+  </g>
+  <g transform="translate(485 680)">
+    <rect class="table" width="370" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">painting_tags</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK/FK</tspan> painting_id → paintings</text>
+    <text class="field" x="16" y="91"><tspan class="key">PK/FK</tspan> tag_id → tags</text>
+    <text class="field" x="16" y="114">created_at</text>
+    <text class="note" x="16" y="150">Join table for paintings and tags</text>
+  </g>
+  <g transform="translate(915 680)">
+    <rect class="table" width="420" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H410 Q420 0 420 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">chat_sessions</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID · <tspan class="key">FK</tspan> user_id → users (nullable)</text>
+    <text class="field" x="16" y="91">anon_id, created_at</text>
+    <text class="note" x="16" y="138">One session has many messages</text>
+  </g>
+  <g transform="translate(1395 680)">
+    <rect class="table" width="350" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H340 Q350 0 350 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">messages</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91"><tspan class="key">FK</tspan> session_id → chat_sessions</text>
+    <text class="field" x="16" y="114">role, content, created_at</text>
+    <text class="note" x="16" y="150">User and assistant messages</text>
+  </g>
+
+  <g transform="translate(485 925)">
+    <rect class="table" width="370" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H360 Q370 0 370 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">collections</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK</tspan> id UUID</text>
+    <text class="field" x="16" y="91">title, description, rule JSONB</text>
+    <text class="field" x="16" y="114"><tspan class="key">FK</tspan> created_by → users (nullable)</text>
+    <text class="field" x="16" y="137">generated_at</text>
+  </g>
+  <g transform="translate(915 925)">
+    <rect class="table" width="420" height="180" rx="10"/>
+    <path class="table-head" d="M10 0 H410 Q420 0 420 10 V42 H0 V10 Q0 0 10 0Z"/>
+    <text class="table-name" x="16" y="28">collection_paintings</text>
+    <text class="field" x="16" y="68"><tspan class="key">PK/FK</tspan> collection_id → collections</text>
+    <text class="field" x="16" y="91"><tspan class="key">PK/FK</tspan> painting_id → paintings</text>
+    <text class="field" x="16" y="114">position</text>
+    <text class="note" x="16" y="150">Join table preserves collection ordering</text>
+  </g>
+
+  <rect x="55" y="1155" width="1690" height="165" rx="14" fill="#eef2ed" stroke="#ccd9d1"/>
+  <text class="section" x="80" y="1190">RELATIONSHIPS</text>
+  <text class="relation" x="80" y="1222">artists 1 — 0..* paintings · paintings 1 — 0..1 painting_images</text>
+  <text class="relation" x="80" y="1250">users 1 — 0..* favorites, views, events, chat_sessions, uploads, collections</text>
+  <text class="relation" x="80" y="1278">paintings 1 — 0..* favorites, views, painting_tags, collection_paintings · tags 1 — 0..* painting_tags</text>
+  <text class="relation" x="80" y="1306">chat_sessions 1 — 0..* messages · collections 1 — 0..* collection_paintings</text>
+  <text class="note" x="80" y="1340">Deleting a painting cascades to its image, favorites, views, and join rows; nullable user/artist links use SET NULL where defined.</text>
+</svg>
