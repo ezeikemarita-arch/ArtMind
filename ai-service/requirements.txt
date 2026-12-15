@@ -5,3 +5,4 @@ python-dotenv>=1.1,<2
 requests>=2.31,<3
 torch>=2.5,<3
 transformers>=4.46,<5
+gunicorn
