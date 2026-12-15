@@ -2,20 +2,33 @@ import { Router } from "express";
 import PDFDocument from "pdfkit";
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
 import { pool } from "../db/pool.js";
-import { AiSummaryUnavailableError, getAiSummary } from "../services/aiSummary.js";
 
 const router = Router();
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function safeFilename(title) {
-  const filename = title
+  const ascii = String(title || "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-zA-Z0-9_-]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
+  return ascii || "painting-details";
+}
 
-  return filename || "painting-details";
+function contentDisposition(filename, ext) {
+  const fallback = `${safeFilename(filename)}.${ext}`;
+  const utf8 = encodeURIComponent(`${String(filename || "painting-details").trim() || "painting-details"}.${ext}`)
+    .replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
+    .replace(/\*/g, "%2A");
+  return `attachment; filename="${fallback}"; filename*=UTF-8''${utf8}`;
+}
+
+function pdfText(value) {
+  // PDFKit's built-in Helvetica only supports WinAnsi; replace unsupported chars so export never crashes.
+  return String(value ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\t\n\x20-\x7E\xA0-\xFF]/g, "?");
 }
 
 async function findPainting(id) {
@@ -31,6 +44,11 @@ async function findPainting(id) {
   return rows[0] || null;
 }
 
+function cachedSummary(painting) {
+  const summary = typeof painting?.ai_summary === "string" ? painting.ai_summary.trim() : "";
+  return summary || null;
+}
+
 router.get("/:id/export/pdf", async (request, response, next) => {
   if (!uuidPattern.test(request.params.id)) {
     return response.status(400).json({ error: "Painting ID is invalid." });
@@ -41,23 +59,15 @@ router.get("/:id/export/pdf", async (request, response, next) => {
     if (!painting) {
       return response.status(404).json({ error: "Painting not found." });
     }
-    try {
-      painting.ai_summary = await getAiSummary(painting);
-    } catch (error) {
-      if (error instanceof AiSummaryUnavailableError) {
-        return response.status(503).json({ error: error.message });
-      }
-      throw error;
-    }
+    const summary = cachedSummary(painting);
 
-    const filename = `${safeFilename(painting.title)}.pdf`;
     response.setHeader("Content-Type", "application/pdf");
-    response.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    response.setHeader("Content-Disposition", contentDisposition(painting.title, "pdf"));
 
     const document = new PDFDocument({ size: "A4", margin: 54 });
     document.on("error", next);
     document.pipe(response);
-    document.font("Helvetica-Bold").fontSize(24).text(painting.title);
+    document.font("Helvetica-Bold").fontSize(24).text(pdfText(painting.title));
     document.moveDown();
 
     const details = [
@@ -70,24 +80,24 @@ router.get("/:id/export/pdf", async (request, response, next) => {
     ];
 
     for (const [label, value] of details) {
-      document.font("Helvetica-Bold").fontSize(11).text(`${label}: `, { continued: true });
-      document.font("Helvetica").text(String(value));
+      document.font("Helvetica-Bold").fontSize(11).text(`${pdfText(label)}: `, { continued: true });
+      document.font("Helvetica").text(pdfText(value));
     }
 
     document.moveDown();
     document.font("Helvetica-Bold").fontSize(14).text("Description");
     document.moveDown(0.5);
-    document.font("Helvetica").fontSize(11).text(painting.description || "No description available.");
+    document.font("Helvetica").fontSize(11).text(pdfText(painting.description || "No description available."));
 
-    if (painting.ai_summary) {
+    if (summary) {
       document.moveDown();
       document.font("Helvetica-Bold").fontSize(14).text("AI-generated summary");
       document.moveDown(0.5);
-      document.font("Helvetica").fontSize(11).text(painting.ai_summary);
+      document.font("Helvetica").fontSize(11).text(pdfText(summary));
     }
 
     document.moveDown();
-    document.font("Helvetica").fontSize(9).fillColor("#716d78").text(`Image: ${painting.image_url}`);
+    document.font("Helvetica").fontSize(9).fillColor("#716d78").text(pdfText(`Image: ${painting.image_url || "Unavailable"}`));
     document.end();
     return undefined;
   } catch (error) {
@@ -105,14 +115,7 @@ router.get("/:id/export/word", async (request, response, next) => {
     if (!painting) {
       return response.status(404).json({ error: "Painting not found." });
     }
-    try {
-      painting.ai_summary = await getAiSummary(painting);
-    } catch (error) {
-      if (error instanceof AiSummaryUnavailableError) {
-        return response.status(503).json({ error: error.message });
-      }
-      throw error;
-    }
+    const summary = cachedSummary(painting);
 
     const details = [
       ["Artist", painting.artist_name || "Unknown"],
@@ -123,7 +126,7 @@ router.get("/:id/export/word", async (request, response, next) => {
       ["Surface", painting.surface || "Unknown"],
     ];
     const children = [
-      new Paragraph({ text: painting.title, heading: HeadingLevel.TITLE }),
+      new Paragraph({ text: painting.title || "Untitled", heading: HeadingLevel.TITLE }),
       ...details.map(([label, value]) => new Paragraph({
         children: [
           new TextRun({ text: `${label}: `, bold: true }),
@@ -134,22 +137,21 @@ router.get("/:id/export/word", async (request, response, next) => {
       new Paragraph({ text: painting.description || "No description available." }),
     ];
 
-    if (painting.ai_summary) {
+    if (summary) {
       children.push(
         new Paragraph({ text: "AI-generated summary", heading: HeadingLevel.HEADING_1 }),
-        new Paragraph({ text: painting.ai_summary }),
+        new Paragraph({ text: summary }),
       );
     }
-    children.push(new Paragraph({ text: `Image: ${painting.image_url}` }));
+    children.push(new Paragraph({ text: `Image: ${painting.image_url || "Unavailable"}` }));
 
     const document = new Document({ sections: [{ children }] });
     const buffer = await Packer.toBuffer(document);
-    const filename = `${safeFilename(painting.title)}.docx`;
     response.setHeader(
       "Content-Type",
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     );
-    response.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    response.setHeader("Content-Disposition", contentDisposition(painting.title, "docx"));
     return response.send(buffer);
   } catch (error) {
     return next(error);

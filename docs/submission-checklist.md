@@ -15,9 +15,9 @@ This is an evidence checklist, not a claim that every external submission item i
 - [x] Persisted AI-curated collections and a dashboard section that renders them.
 - [x] All 30 seeded paintings tagged with local CLIP AI tags.
 - [x] Silent screenshot walkthrough video assembled from the live site and stored in `docs/demo`.
-- [x] Final source-only ZIP assembled as `ArtMind_Submission.zip` (38.05 MB, 238 entries, forward-slash paths) and checked for secret, dependency, build, upload, cache, and database-dump exclusions.
+- [x] Final source-only ZIP rebuilt as `ArtMind_Submission.zip` on 14 March 2026 (39.9 MB, 242 entries, forward-slash paths) and checked for secret, dependency, build, upload, cache, and database-dump exclusions.
 - [x] Client production build passed on 12 December 2026.
-- [x] Express test suite passed: 18/18 tests on 13 December 2026.
+- [x] Express test suite passed: 29/29 tests on 14 March 2026 (includes export route tests).
 - [x] Flask unittest suite passed: 9/9 tests on 13 December 2026.
 - [x] Live frontend, Express, and Flask health endpoints returned HTTP 200 on 12 December 2026 and again on 13 December 2026.
 - [x] Browser smoke check confirmed responsive search/sort controls, URL-based category filtering, reset behavior, and no horizontal overflow at desktop/mobile widths.
@@ -25,7 +25,8 @@ This is an evidence checklist, not a claim that every external submission item i
 - [ ] Continuous screen-recorded demo video with narration, if required by the evaluator. The supplied video is a screenshot walkthrough.
 - [x] Full live-data database dump and verified restore into a temporary database; 16/16 tables matched row counts, then the temporary database and dump were removed (`evaluation/backup/restore-verification.md`). No dump or restored personal data is included in the package.
 - [x] Cross-browser and responsive matrix: 57/57 checks passed in Chromium, Firefox, and WebKit at desktop, tablet, and mobile viewports (`evaluation/responsive/matrix.md`).
-- [x] Clean-extraction install test: fresh ZIP extraction, dependency install from lockfiles, client build, 18/18 server tests, 9/9 AI tests, and healthy Flask/Express instances with live data (`evaluation/clean-install/clean-install-report.md`).
+- [x] Clean-extraction install test (13 December 2026, previous ZIP build): fresh ZIP extraction, dependency install from lockfiles, client build, 18/18 server tests, 9/9 AI tests, and healthy Flask/Express instances with live data (`evaluation/clean-install/clean-install-report.md`). The ZIP was rebuilt on 14 March 2026 for export hardening/docs/evidence updates; contents/exclusions were re-verified and the clean-extracted server test suite was re-run from the rebuilt ZIP.
+- [x] Automated painting export evidence: route tests pass and a live local API matrix exported all 30 seeded paintings as both PDF and Word (60/60 HTTP 200, valid signatures, safe Unicode filenames) (`evaluation/exports/export-matrix.md`, `server/test/painting-exports.test.js`).
 - [ ] Installation on a different physical machine and two-person sign-off.
 
 ## Required team/course work still needed
