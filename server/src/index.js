@@ -2,8 +2,8 @@ import app from "./app.js";
 import { pool } from "./db/pool.js";
 import { settings } from "./config/env.js";
 
-const server = app.listen(settings.port, "127.0.0.1", () => {
-  console.log(`ArtMind API listening on http://127.0.0.1:${settings.port}`);
+const server = app.listen(settings.port, "0.0.0.0", () => {
+  console.log(`ArtMind API listening on port ${settings.port}`);
 });
 
 async function shutDown(signal) {
