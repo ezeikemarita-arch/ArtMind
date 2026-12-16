@@ -7,7 +7,7 @@ config({ path: resolve(projectRoot, ".env") });
 
 export const settings = {
   port: Number(process.env.SERVER_PORT || 3000),
-  clientOrigin: process.env.CLIENT_ORIGIN || "http://127.0.0.1:5173",
+clientOrigin: process.env.CLIENT_ORIGIN || "https://artmind-nine.vercel.app",
   aiServiceUrl: process.env.AI_SERVICE_URL || "http://127.0.0.1:5000",
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
