@@ -147,7 +147,7 @@ Sprint 1 provides the service skeletons, health checks, Neon schema, sample seed
 - [Project report](docs/project-report.md), [assumptions](docs/assumptions.md), [ER diagram](docs/er-diagram.svg), [data-flow diagram](docs/artmind-dataflow.svg), and [user-flow diagram](docs/artmind-user-flow.svg).
 - [ReadMe.doc assumptions document](docs/ReadMe.doc), [backup and restore guide](docs/backup-restore.md), [submission checklist](docs/submission-checklist.md), and [status-report template](docs/status-report-template.md).
 - [Demo walkthrough video](docs/demo/ArtMind_Demo_Walkthrough.mp4) and the [captured screenshots](docs/demo/screenshots). The video is a silent screenshot walkthrough assembled from the live site, not a continuous screen recording; see [docs/demo/README.md](docs/demo/README.md) for scene details and recording limitations.
-- [Figma UI/UX frames](https://www.figma.com/design/sERU1AFmlYTVMXQxSyovu7/Untitled?node-id=0-1&p=f&t=o70YwzsVOrcXKfZP-0) (five frames; prototype connections still need review).
+- [Figma UI/UX frames](https://www.figma.com/design/sERU1AFmlYTVMXQxSyovu7/Untitled?node-id=0-1&p=f&t=o70YwzsVOrcXKfZP-0) (five frames; prototype connections still need review in Figma with editor access). Local design evidence: [design/figma-link.txt](design/figma-link.txt), [design/figma-review.md](design/figma-review.md), [design/theme.css](design/theme.css), and exported UI screenshots in [design/figma](design/figma/).
 - Search test cases and saved evidence: `docs/test-data/search-queries.json` and `docs/evaluation/search-evaluation.json`.
 - Recognition evaluation and saved predictions/confusion matrices: `docs/evaluation/recognition-evaluation.json`.
 

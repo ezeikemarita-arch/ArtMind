@@ -40,6 +40,6 @@ This is an evidence checklist, not a claim that every external submission item i
 - [x] API/AI latency measurements and a 50-user load test: 50/50 HTTP 200 after pool tuning.
 - [x] Security/failure-injection run: 14/14 checks and 0 dependency vulnerabilities.
 - [x] Human-rated 30-query search relevance, recommendation Precision@10, and chatbot 1–5 scores, recorded as a documented single-evaluator review (`evaluation/search-evaluation/`, `evaluation/recommendations/`, `evaluation/chatbot/`).
-- [ ] Review the Figma prototype connections and exported design artifacts.
+- [ ] Review the Figma prototype connections in Figma (requires authenticated editor access). Local evidence prepared: `design/figma-link.txt`, `design/figma-review.md`, `design/theme.css`, and exported UI surface screenshots in `design/figma/`. Figma-native frame exports still needed if the course requires them.
 - [ ] Obtain two team-member sign-offs.
 - [ ] Rename the final ZIP if the course requires `Batch_Group_ProjectTitle`, open it, inspect contents, and test installation on a clean machine.
