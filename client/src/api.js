@@ -1,5 +1,8 @@
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:3000";
+export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
+if (!apiBaseUrl) {
+  throw new Error("VITE_API_BASE_URL is not configured");
+}
 const missingArtworkSvg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
     <rect width="800" height="1000" fill="#f2eee8"/>
