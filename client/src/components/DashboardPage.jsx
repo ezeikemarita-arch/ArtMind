@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { trackEvent } from "../analytics.js";
 import { apiRequest, paintingImageUrl } from "../api.js";
 import PaintingCard from "./PaintingCard.jsx";
+import { IconArrowRight } from "./Icons.jsx";
 
 function collectionLink(collection) {
   const field = collection.rule?.type === "category" ? "category" : "style";
@@ -87,7 +88,7 @@ export default function DashboardPage({ user, isAuthLoading, onSignIn }) {
     return (
       <Container className="state-panel" role="status">
         <Spinner animation="border" />
-        <p className="mt-3 mb-0">Loading your dashboard…</p>
+        <p className="mt-3 mb-0">Loading your dashboard...</p>
       </Container>
     );
   }
@@ -115,7 +116,7 @@ export default function DashboardPage({ user, isAuthLoading, onSignIn }) {
           <h1 className="dashboard-title">Welcome back, {user.name}</h1>
           <p>Pick up where you left off or explore the art you love.</p>
         </div>
-        <Link className="text-link" to="/">Explore the gallery <span aria-hidden="true">→</span></Link>
+        <Link className="text-link" to="/">Explore the gallery <IconArrowRight size={16} className="inline-icon" /></Link>
       </section>
 
       {error && <Alert variant="danger">{error}</Alert>}
@@ -265,7 +266,7 @@ export default function DashboardPage({ user, isAuthLoading, onSignIn }) {
               onClick={clearHistory}
               variant="outline-secondary"
             >
-              {clearingHistory ? "Clearing…" : "Clear history"}
+              {clearingHistory ? "Clearing..." : "Clear history"}
             </Button>
           )}
         </div>

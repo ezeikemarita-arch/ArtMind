@@ -24,7 +24,7 @@ const recognitionCategories = new Set([
   "Nature",
   "Religious",
 ]);
-const pageTypes = new Set(["dashboard", "gallery", "image_finder", "other", "painting_detail"]);
+const pageTypes = new Set(["auth", "dashboard", "gallery", "image_finder", "other", "painting_detail"]);
 
 function validCount(value, maximum) {
   return Number.isInteger(value) && value >= 0 && value <= maximum;

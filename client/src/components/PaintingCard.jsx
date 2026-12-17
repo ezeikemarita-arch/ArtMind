@@ -46,8 +46,8 @@ export default function PaintingCard({ painting, action, onOpen }) {
           </div>
         )}
         <div className="painting-meta mt-auto">
-          {[painting.style, painting.medium, painting.surface].filter(Boolean).join(" · ")}
-          {painting.year ? ` · ${painting.year}` : ""}
+          {[painting.style, painting.medium, painting.surface].filter(Boolean).join(" | ")}
+          {painting.year ? ` | ${painting.year}` : ""}
         </div>
         {action && <div className="mt-3">{action}</div>}
       </Card.Body>

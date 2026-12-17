@@ -13,6 +13,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { trackEvent } from "../analytics.js";
 import AdminPanel from "./AdminPanel.jsx";
 import PaintingCard from "./PaintingCard.jsx";
+import { IconArrowRight, IconChevronDown, IconClose, IconSparkle } from "./Icons.jsx";
 import { apiRequest, paintingImageUrl } from "../api.js";
 
 const pageSize = 12;
@@ -89,7 +90,7 @@ function FilterDropdown({ name, title, items, selected, onToggle }) {
         {selected.length > 0 && (
           <span className="filter-dropdown-count">{selected.length}</span>
         )}
-        <span aria-hidden="true" className="filter-dropdown-chevron">⌄</span>
+        <IconChevronDown size={16} className="filter-dropdown-chevron" />
       </summary>
       <div className="filter-dropdown-menu">
         <FacetGroup
@@ -369,10 +370,10 @@ export default function GalleryPage({ user }) {
             <p>Discover paintings through their stories, subjects, styles, and colours.</p>
             <div className="gallery-hero-actions">
               <Button disabled={!paintings.length} onClick={surpriseMe} variant="outline-dark">
-                Surprise me <span aria-hidden="true">↗</span>
+                <span>Surprise me</span><IconSparkle size={16} />
               </Button>
               <a className="gallery-hero-link" href="#collection">
-                Explore the collection <span aria-hidden="true">↓</span>
+                <span>Explore the collection</span><IconArrowRight size={16} />
               </a>
             </div>
           </div>
@@ -383,9 +384,9 @@ export default function GalleryPage({ user }) {
         <>
           <section className="daily-section" aria-labelledby="daily-art-title">
             <Container>
-              <div className="section-heading">
+              <div className="section-heading daily-discover-heading">
                 <h2 id="daily-art-title">Discover Something Beautiful</h2>
-                <p>Find inspiration in today’s ArtMind collection</p>
+                <p>Find inspiration in today's ArtMind collection</p>
               </div>
               <div className="daily-grid">
                 {paintings.slice(0, 5).map((painting, index) => (
@@ -440,7 +441,7 @@ export default function GalleryPage({ user }) {
             {recommendationsLoading ? (
               <div className="state-panel" role="status">
                 <Spinner animation="border" size="sm" />
-                <p className="mt-2 mb-0">Finding paintings for you…</p>
+                <p className="mt-2 mb-0">Finding paintings for you...</p>
               </div>
             ) : recommendations.length ? (
               <div className="recommended-grid">
@@ -501,7 +502,7 @@ export default function GalleryPage({ user }) {
         {searchFeedback.corrections.length > 0 && (
           <Alert variant="info">
             Search adjusted for a possible typo:{" "}
-            {searchFeedback.corrections.map((item) => `${item.from} → ${item.to}`).join(", ")}.
+            {searchFeedback.corrections.map((item) => `${item.from} -> ${item.to}`).join(", ")}.
           </Alert>
         )}
         {searchFeedback.warnings.map((warning) => (
@@ -519,11 +520,11 @@ export default function GalleryPage({ user }) {
                 <span>Follow a subject, a colour, or your curiosity</span>
               </div>
               <nav className="discovery-way-list" aria-label="Ways to explore ArtMind">
-                <a href="#browse-categories-title">By subject <span aria-hidden="true">↗</span></a>
-                <a href="#browse-colours-title">By colour <span aria-hidden="true">↗</span></a>
-                <a href="#gallery-search">Describe what you like <span aria-hidden="true">↗</span></a>
-                <Link to="/recognize">Search from an image <span aria-hidden="true">↗</span></Link>
-                <Link to="/dashboard">Personal recommendations <span aria-hidden="true">↗</span></Link>
+                <a href="#browse-categories-title" className="discovery-path-link"><span>By subject</span><IconArrowRight size={14} /></a>
+                <a href="#browse-colours-title" className="discovery-path-link"><span>By colour</span><IconArrowRight size={14} /></a>
+                <a href="#gallery-search" className="discovery-path-link"><span>Describe what you like</span><IconArrowRight size={14} /></a>
+                <Link to="/recognize" className="discovery-path-link"><span>Search from an image</span><IconArrowRight size={14} /></Link>
+                <Link to="/dashboard" className="discovery-path-link"><span>Personal recommendations</span><IconArrowRight size={14} /></Link>
               </nav>
             </section>
 
@@ -560,7 +561,7 @@ export default function GalleryPage({ user }) {
                       <span className="discovery-category-count">
                         {category.count} {category.count === 1 ? "painting" : "paintings"}
                       </span>
-                      <span className="discovery-category-arrow" aria-hidden="true">↗</span>
+                      <span className="discovery-category-arrow" aria-hidden="true"><IconArrowRight size={16} /></span>
                     </button>
                   );
                 })}
@@ -627,7 +628,7 @@ export default function GalleryPage({ user }) {
                       <span className="discovery-journey-copy">
                         <strong>{journey.title}</strong>
                         <span>{journey.description}</span>
-                        <span className="discovery-journey-arrow" aria-hidden="true">↗</span>
+                        <span className="discovery-journey-arrow" aria-hidden="true"><IconArrowRight size={18} /></span>
                       </span>
                     </Link>
                   );
@@ -683,7 +684,7 @@ export default function GalleryPage({ user }) {
                   <div>
                     <span>FEATURED ARTWORK</span>
                     <h3>{painting.artist_name}</h3>
-                    <p>{painting.title} · {painting.category || "Painting"}</p>
+                    <p>{painting.title} | {painting.category || "Painting"}</p>
                   </div>
                 </Link>
               ))}
@@ -700,11 +701,11 @@ export default function GalleryPage({ user }) {
                   id="painting-search"
                   maxLength={200}
                   onChange={(event) => setQueryInput(event.target.value)}
-                  placeholder="Try “oil paintings with nature themes”"
+                  placeholder="Try: oil paintings with nature themes"
                   value={queryInput}
                 />
                 <Button disabled={searching} type="submit">
-                  {searching ? "Understanding…" : "Search"}
+                  {searching ? "Understanding..." : "Search"}
                 </Button>
               </div>
             </div>
@@ -717,7 +718,7 @@ export default function GalleryPage({ user }) {
               >
                 <option value="popular">Popular</option>
                 <option value="newest">Newest</option>
-                <option value="title">Title A–Z</option>
+                <option value="title">Title A-Z</option>
               </Form.Select>
             </div>
           </Form>
@@ -784,7 +785,7 @@ export default function GalleryPage({ user }) {
                 type="button"
                 variant="outline-secondary"
               >
-                <span aria-hidden="true">↺</span>
+                <IconClose size={14} className="me-1" />
                 Reset filters
               </Button>
             </div>
@@ -803,7 +804,8 @@ export default function GalleryPage({ user }) {
                 size="sm"
                 variant="outline-primary"
               >
-                {chip.label} <span aria-hidden="true">×</span>
+                <span>{chip.label}</span>
+                <IconClose size={14} className="chip-close-icon" />
               </Button>
             ))}
           </div>
@@ -827,7 +829,7 @@ export default function GalleryPage({ user }) {
         {loading ? (
           <div className="state-panel" role="status">
             <Spinner animation="border" />
-            <p className="mt-3 mb-0">Loading the gallery…</p>
+            <p className="mt-3 mb-0">Loading the gallery...</p>
           </div>
         ) : paintings.length ? (
           <>

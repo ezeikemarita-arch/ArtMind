@@ -12,6 +12,7 @@ import {
 import { Link, useParams } from "react-router-dom";
 import { apiBaseUrl, apiRequest, paintingImageUrl } from "../api.js";
 import { trackEvent } from "../analytics.js";
+import { IconArrowLeft, IconHeart } from "./Icons.jsx";
 import PaintingCard from "./PaintingCard.jsx";
 
 export default function PaintingDetailPage({ user, onRequireSignIn }) {
@@ -149,7 +150,7 @@ export default function PaintingDetailPage({ user, onRequireSignIn }) {
     return (
       <Container className="state-panel" role="status">
         <Spinner animation="border" />
-        <p className="mt-3 mb-0">Loading painting details…</p>
+        <p className="mt-3 mb-0">Loading painting details...</p>
       </Container>
     );
   }
@@ -158,7 +159,7 @@ export default function PaintingDetailPage({ user, onRequireSignIn }) {
     return (
       <Container className="gallery-container">
         <Alert variant="warning">{error || "Painting not found."}</Alert>
-        <Button as={Link} to="/" variant="outline-primary">Back to gallery</Button>
+      <Link className="back-link" to="/"><IconArrowLeft size={16} className="inline-icon" /> Back to gallery</Link>
       </Container>
     );
   }
@@ -174,7 +175,7 @@ export default function PaintingDetailPage({ user, onRequireSignIn }) {
 
   return (
     <Container className="gallery-container">
-      <Link className="back-link" to="/">← Back to gallery</Link>
+      <Link className="back-link" to="/"><IconArrowLeft size={16} className="inline-icon" /> Back to gallery</Link>
 
       <Row className="g-4 painting-detail">
         <Col xs={12} lg={6}>
@@ -214,7 +215,7 @@ export default function PaintingDetailPage({ user, onRequireSignIn }) {
               onClick={toggleFavorite}
               variant={isFavorite ? "primary" : "outline-primary"}
             >
-              {favoriteLoading ? "Saving…" : isFavorite ? "♥ Saved to favourites" : "♡ Add to favourites"}
+              {favoriteLoading ? "Saving..." : isFavorite ? (<><IconHeart size={16} filled className="inline-icon" /> Saved to favourites</>) : (<><IconHeart size={16} className="inline-icon" /> Add to favourites</>)}
             </Button>
             <Button
               as="a"

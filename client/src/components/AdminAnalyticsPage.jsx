@@ -46,7 +46,7 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
     return (
       <Container className="state-panel" role="status">
         <Spinner animation="border" />
-        <p className="mt-3 mb-0">Loading analytics…</p>
+        <p className="mt-3 mb-0">Loading analytics...</p>
       </Container>
     );
   }
@@ -79,7 +79,7 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
     <Container className="gallery-container admin-analytics-page">
       <section className="collection-intro collection-intro-compact admin-intro">
         <div className="collection-intro-copy">
-          <p className="eyebrow mb-1">ArtMind / portal insights · Last 30 days</p>
+          <p className="eyebrow mb-1">ArtMind / Portal insights / Last 30 days</p>
           <h1>Administrator trends</h1>
           <p>
             A considered view of catalogue activity. Analytics events are collected
@@ -148,7 +148,7 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
       </section>
 
       <section className="dashboard-section" aria-labelledby="trending-categories-title">
-        <h2 id="trending-categories-title">Trending categories · last 7 days</h2>
+        <h2 id="trending-categories-title">Trending categories (last 7 days)</h2>
         {analytics?.trendingCategories.length ? (
           <div className="admin-analytics-summary">
             {analytics.trendingCategories.map((category) => (
@@ -164,7 +164,7 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
       </section>
 
       <section className="dashboard-section" aria-labelledby="search-outcomes-title">
-        <h2 id="search-outcomes-title">Search outcomes · last 30 days</h2>
+        <h2 id="search-outcomes-title">Search outcomes (last 30 days)</h2>
         {analytics && (
           <p>
             Searches with no results: <strong>{analytics.searchesWithNoResults}</strong>.
@@ -174,7 +174,7 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
       </section>
 
       <section className="dashboard-section" aria-labelledby="chat-topics-title">
-        <h2 id="chat-topics-title">Assistant topics · last 30 days</h2>
+        <h2 id="chat-topics-title">Assistant topics (last 30 days)</h2>
         {analytics?.chatTopics.length ? (
           <div className="admin-analytics-summary">
             {analytics.chatTopics.map((topic) => (
@@ -190,19 +190,19 @@ export default function AdminAnalyticsPage({ user, isAuthLoading, onSignIn }) {
       </section>
 
       <section className="dashboard-section" aria-labelledby="recognition-stats-title">
-        <h2 id="recognition-stats-title">Image recognition · last 30 days</h2>
+        <h2 id="recognition-stats-title">Image recognition (last 30 days)</h2>
         {analytics && (
           <p>
             Analyses: <strong>{analytics.recognitionStats.count}</strong>;
             average relative category score:{" "}
-            <strong>{analytics.recognitionStats.average_category_score ?? "—"}</strong>.
+            <strong>{analytics.recognitionStats.average_category_score ?? "N/A"}</strong>.
             This score is not a measured accuracy rate.
           </p>
         )}
       </section>
 
       <section className="dashboard-section" aria-labelledby="page-duration-title">
-        <h2 id="page-duration-title">Average page time · last 30 days</h2>
+        <h2 id="page-duration-title">Average page time (last 30 days)</h2>
         {analytics?.averagePageDurations.length ? (
           <div className="admin-analytics-summary">
             {analytics.averagePageDurations.map((page) => (

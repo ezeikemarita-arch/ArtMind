@@ -50,6 +50,10 @@ test("analytics accepts bounded page-duration data without page URLs", () => {
     true,
   );
   assert.equal(
+    validPayload("page_duration", { pageType: "auth", durationSeconds: 12 }),
+    true,
+  );
+  assert.equal(
     validPayload("page_duration", { pageType: "painting_detail", durationSeconds: 86401 }),
     false,
   );

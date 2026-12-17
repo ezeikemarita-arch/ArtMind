@@ -6,13 +6,13 @@ import {
   Container,
   Navbar,
 } from "react-bootstrap";
-import { Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "./api.js";
 import { trackEvent } from "./analytics.js";
 import AdminAnalyticsPage from "./components/AdminAnalyticsPage.jsx";
 import AdminPanel from "./components/AdminPanel.jsx";
 import AnalyticsConsentBanner from "./components/AnalyticsConsentBanner.jsx";
-import AuthModal from "./components/AuthModal.jsx";
+import AuthPage from "./components/AuthPage.jsx";
 import ChatWidget from "./components/ChatWidget.jsx";
 import DashboardPage from "./components/DashboardPage.jsx";
 import ExplorePage from "./components/ExplorePage.jsx";
@@ -27,11 +27,9 @@ export default function App() {
   const resetToken = new URLSearchParams(location.search).get("token") || "";
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [authMode, setAuthMode] = useState(() => (
-    new URLSearchParams(window.location.search).has("token") ? "reset" : null
-  ));
   const [pendingFavoriteId, setPendingFavoriteId] = useState("");
   const [accountError, setAccountError] = useState("");
+  const [navExpanded, setNavExpanded] = useState(false);
 
   useEffect(() => {
     apiRequest("/api/auth/me")
@@ -46,6 +44,10 @@ export default function App() {
       ["/explore", "gallery"],
       ["/recognize", "image_finder"],
       ["/dashboard", "dashboard"],
+      ["/signin", "auth"],
+      ["/register", "auth"],
+      ["/forgot-password", "auth"],
+      ["/reset-password", "auth"],
     ];
     const pageType = location.pathname.startsWith("/paintings/")
       ? "painting_detail"
@@ -60,7 +62,7 @@ export default function App() {
     };
   }, [location.pathname]);
 
-  async function handleAuthenticated(nextUser) {
+  async function handleAuthenticated(nextUser, nextPath = "/") {
     const pendingPaintingId = pendingFavoriteId;
     setPendingFavoriteId("");
     if (pendingPaintingId) {
@@ -72,12 +74,22 @@ export default function App() {
       }
     }
     setUser(nextUser);
-    setAuthMode(null);
+    navigate(nextPath, { replace: true });
   }
 
   function requestFavoriteSignIn(paintingId) {
     setPendingFavoriteId(paintingId);
-    setAuthMode("login");
+    navigate(`/signin?next=${encodeURIComponent(location.pathname + location.search)}`);
+  }
+
+  function goToSignIn() {
+    setNavExpanded(false);
+    navigate(`/signin?next=${encodeURIComponent(location.pathname + location.search)}`);
+  }
+
+  function goToRegister() {
+    setNavExpanded(false);
+    navigate(`/register?next=${encodeURIComponent(location.pathname + location.search)}`);
   }
 
   async function signOut() {
@@ -85,40 +97,45 @@ export default function App() {
     try {
       await apiRequest("/api/auth/logout", { method: "POST" });
       setUser(null);
-      if (location.pathname === "/favorites") navigate("/");
+      if (location.pathname === "/favorites" || location.pathname === "/dashboard") navigate("/");
     } catch (error) {
       setAccountError(error.message);
+    } finally {
+      setNavExpanded(false);
     }
   }
 
   return (
     <>
-      <Navbar expand="lg" className="portal-navbar sticky-top">
+      <Navbar expand="lg" expanded={navExpanded} onToggle={setNavExpanded} className="portal-navbar sticky-top">
         <Container>
           <Navbar.Brand as={Link} to="/" className="brand-name">ArtMind</Navbar.Brand>
-          <Navbar.Toggle aria-controls="gallery-navbar" />
-          <Navbar.Collapse id="gallery-navbar">
-            <Navbar.Text className="me-auto">Art discovery</Navbar.Text>
-            <div className="d-flex flex-wrap align-items-center gap-2">
-              <Link className="nav-link" to="/explore">Explore</Link>
-              <Link className="nav-link" to="/recognize">Image finder</Link>
+          <Navbar.Toggle aria-controls="gallery-navbar" aria-label="Toggle navigation menu" />
+          <Navbar.Collapse id="gallery-navbar" className="portal-navbar-collapse">
+            <nav className="portal-nav-links" aria-label="Primary">
+              <Link className="nav-link" to="/explore" onClick={() => setNavExpanded(false)}>Explore</Link>
+              <Link className="nav-link" to="/recognize" onClick={() => setNavExpanded(false)}>Image finder</Link>
+              {user && <Link className="nav-link" to="/dashboard" onClick={() => setNavExpanded(false)}>Dashboard</Link>}
+              {user && <Link className="nav-link" to="/favorites" onClick={() => setNavExpanded(false)}>My favourites</Link>}
+              {user?.role === "admin" && <Link className="nav-link" to="/admin/analytics" onClick={() => setNavExpanded(false)}>Trends</Link>}
+            </nav>
+            <div className="portal-nav-actions">
               {user ? (
                 <>
-                  <Link className="nav-link" to="/dashboard">Dashboard</Link>
-                  <Link className="nav-link" to="/favorites">My favourites</Link>
                   <span className="account-greeting">Hello, {user.name}</span>
-                  {user.role === "admin" && (
-                    <>
-                      <Link className="nav-link" to="/admin/analytics">Trends</Link>
-                      <Badge bg="primary">Admin</Badge>
-                    </>
-                  )}
-                  <Button onClick={signOut} size="sm" variant="outline-primary">Sign out</Button>
+                  {user.role === "admin" && <Badge bg="primary" className="portal-role-badge">Admin</Badge>}
+                  <Button onClick={signOut} size="sm" variant="outline-primary" className="portal-nav-btn">
+                    Sign out
+                  </Button>
                 </>
               ) : (
                 <>
-                  <Button onClick={() => setAuthMode("login")} size="sm" variant="outline-primary">Sign in</Button>
-                  <Button onClick={() => setAuthMode("register")} size="sm">Create account</Button>
+                  <Button onClick={goToSignIn} size="sm" variant="outline-primary" className="portal-nav-btn">
+                    Sign in
+                  </Button>
+                  <Button onClick={goToRegister} size="sm" className="portal-nav-btn">
+                    Create account
+                  </Button>
                 </>
               )}
             </div>
@@ -150,14 +167,14 @@ export default function App() {
           />
           <Route
             path="/favorites"
-            element={<FavoritesPage onSignIn={() => setAuthMode("login")} user={user} />}
+            element={<FavoritesPage onSignIn={goToSignIn} user={user} />}
           />
           <Route
             path="/dashboard"
             element={
               <DashboardPage
                 isAuthLoading={authLoading}
-                onSignIn={() => setAuthMode("login")}
+                onSignIn={goToSignIn}
                 user={user}
               />
             }
@@ -167,35 +184,48 @@ export default function App() {
             element={
               <AdminAnalyticsPage
                 isAuthLoading={authLoading}
-                onSignIn={() => setAuthMode("login")}
+                onSignIn={goToSignIn}
                 user={user}
               />
             }
           />
-          <Route path="/reset-password" element={<GalleryPage user={user} />} />
+          <Route path="/signin" element={<AuthPage mode="login" onAuthenticated={handleAuthenticated} user={user} />} />
+          <Route path="/register" element={<AuthPage mode="register" onAuthenticated={handleAuthenticated} user={user} />} />
+          <Route path="/forgot-password" element={<AuthPage mode="forgot" onAuthenticated={handleAuthenticated} user={user} />} />
+          <Route path="/reset-password" element={<AuthPage mode="reset" onAuthenticated={handleAuthenticated} resetToken={resetToken} user={user} />} />
+          <Route path="/login" element={<Navigate to="/signin" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
       <footer className="portal-footer">
-        <Container>ArtMind · Discover and collect art</Container>
+        <Container className="portal-footer-inner">
+          <div className="portal-footer-brand">
+            <Link to={user ? "/" : "/signin?next=%2F"} className="portal-footer-logo">ArtMind<span aria-hidden="true" className="portal-footer-dot">.</span></Link>
+            <p className="portal-footer-tagline">Discover, learn, and collect art that speaks to you.</p>
+          </div>
+          <nav className="portal-footer-nav" aria-label="Footer">
+            <div className="portal-footer-col">
+              <p className="portal-footer-heading">Explore</p>
+              <Link to="/explore">Explore</Link>
+              <Link to="/recognize">Image finder</Link>
+              <Link to={user ? "/" : "/signin?next=%2F"}>Gallery</Link>
+            </div>
+            <div className="portal-footer-col">
+              <p className="portal-footer-heading">Your ArtMind</p>
+              <Link to={user ? "/dashboard" : "/signin?next=%2Fdashboard"}>Dashboard</Link>
+              <Link to={user ? "/favorites" : "/signin?next=%2Ffavorites"}>Favourites</Link>
+            </div>
+          </nav>
+          <div className="portal-footer-bottom">
+            <p className="portal-footer-copy">&copy; 2026 ArtMind. All rights reserved.</p>
+            <p className="portal-footer-note">Built for art discovery.</p>
+          </div>
+        </Container>
       </footer>
 
       <AnalyticsConsentBanner />
       <ChatWidget key={user?.id || "guest"} />
-
-      {authMode && (
-        <AuthModal
-          key={authMode}
-          mode={authMode}
-          onAuthenticated={handleAuthenticated}
-          onClose={() => {
-            setAuthMode(null);
-            setPendingFavoriteId("");
-          }}
-          resetToken={resetToken}
-        />
-      )}
     </>
   );
 }

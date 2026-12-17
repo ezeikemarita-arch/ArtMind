@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Col, Form, Row, Table } from "react-bootstrap";
 import { apiRequest } from "../api.js";
+import { IconClose } from "./Icons.jsx";
 
 const categories = ["Abstract", "Landscape", "Flower", "Nature", "Figurative", "Religious"];
 const emptyForm = {
@@ -239,10 +240,10 @@ export default function AdminPanel({ paintings, onChanged }) {
                     type="button"
                     variant="outline-primary"
                   >
-                    {tagging ? "Analyzing image…" : "Suggest tags from image"}
+                    {tagging ? "Analyzing image..." : "Suggest tags from image"}
                   </Button>
                   <small className="text-muted">
-                    Choose an image file above; image URLs aren’t fetched for tagging.
+                    Choose an image file above; image URLs aren't fetched for tagging.
                     {" "}
                     Local model matches are suggestions, not calibrated confidence scores.
                     First use downloads the model and can take a few minutes.
@@ -277,8 +278,10 @@ export default function AdminPanel({ paintings, onChanged }) {
                           size="sm"
                           type="button"
                           variant="outline-secondary"
+                          className="d-inline-flex align-items-center gap-1"
                         >
-                          {tag} ×
+                          <span>{tag}</span>
+                          <IconClose size={14} />
                         </Button>
                       ))}
                     </div>
@@ -300,7 +303,7 @@ export default function AdminPanel({ paintings, onChanged }) {
             </Col>
           </Row>
           <div className="d-flex flex-wrap gap-2">
-            <Button disabled={saving || tagging} type="submit">{saving ? "Saving…" : editingId ? "Save changes" : "Add painting"}</Button>
+            <Button disabled={saving || tagging} type="submit">{saving ? "Saving..." : editingId ? "Save changes" : "Add painting"}</Button>
             {editingId && <Button onClick={resetForm} variant="outline-secondary">Cancel edit</Button>}
           </div>
         </Form>

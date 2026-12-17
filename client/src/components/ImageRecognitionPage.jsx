@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import { apiRequest, paintingImageUrl } from "../api.js";
 import { trackEvent } from "../analytics.js";
 import PaintingCard from "./PaintingCard.jsx";
+import { IconArrowLeft } from "./Icons.jsx";
 
 const maxImageBytes = 5 * 1024 * 1024;
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -100,7 +101,7 @@ export default function ImageRecognitionPage() {
 
   return (
     <Container className="recognition-page">
-      <Link className="back-link" to="/">← Back to gallery</Link>
+      <Link className="back-link" to="/"><IconArrowLeft size={16} className="inline-icon" /> Back to gallery</Link>
       <section className="collection-intro discovery-intro">
         <div className="collection-intro-copy">
           <p className="eyebrow">ArtMind / visual search</p>
@@ -155,7 +156,7 @@ export default function ImageRecognitionPage() {
                     {isAnalyzing ? (
                       <>
                         <Spinner animation="border" size="sm" className="me-2" />
-                        Analyzing…
+                        Analyzing...
                       </>
                     ) : "Analyze image"}
                   </Button>
@@ -179,7 +180,7 @@ export default function ImageRecognitionPage() {
           {isAnalyzing ? (
             <div className="recognition-empty" role="status">
               <Spinner animation="border" />
-              <p>Comparing the image with the catalogue…</p>
+              <p>Comparing the image with the catalogue...</p>
             </div>
           ) : result ? (
             <section className="recognition-results" aria-labelledby="recognition-results-title">

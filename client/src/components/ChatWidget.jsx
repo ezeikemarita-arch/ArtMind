@@ -3,6 +3,7 @@ import { Badge, Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { apiRequest, paintingImageUrl } from "../api.js";
 import { trackEvent } from "../analytics.js";
+import { IconArrowRight } from "./Icons.jsx";
 
 const welcomeMessage = {
   id: "welcome",
@@ -179,7 +180,8 @@ export default function ChatWidget() {
                         onClick={() => setIsOpen(false)}
                         to={link.path}
                       >
-                        {link.label} →
+                        <span>{link.label}</span>
+                        <IconArrowRight size={14} className="chat-link-arrow" />
                       </Link>
                     ))}
                   </div>
@@ -189,7 +191,7 @@ export default function ChatWidget() {
             {isSending && (
               <div className="chat-loading" role="status">
                 <Spinner animation="border" size="sm" />
-                <span>Searching the catalogue…</span>
+                <span>Searching the catalogue...</span>
               </div>
             )}
             <div ref={messageEndRef} />
@@ -222,7 +224,7 @@ export default function ChatWidget() {
               as="textarea"
               rows={2}
               maxLength={500}
-              placeholder="Ask about paintings or art…"
+              placeholder="Ask about paintings or art..."
               value={draft}
               disabled={isSending}
               onChange={(event) => setDraft(event.target.value)}

@@ -65,7 +65,7 @@ export default function FavoritesPage({ user, onSignIn }) {
         <div className="collection-intro-copy">
           <p className="eyebrow mb-1">Your collection</p>
           <h1>My favourites</h1>
-          <p>Art you’ve saved, gathered in one place.</p>
+          <p>Art you've saved, gathered in one place.</p>
         </div>
         {!loading && (
           <div className="collection-count">
@@ -79,7 +79,7 @@ export default function FavoritesPage({ user, onSignIn }) {
       {loading ? (
         <div className="state-panel" role="status">
           <Spinner animation="border" />
-          <p className="mt-3 mb-0">Loading favourites…</p>
+          <p className="mt-3 mb-0">Loading favourites...</p>
         </div>
       ) : paintings.length ? (
         <Row className="g-4">

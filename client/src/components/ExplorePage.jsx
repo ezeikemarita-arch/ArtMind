@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./ExplorePage.css";
+import { IconArrowRight } from "./Icons.jsx";
 
 const timeAndColour = [
   {
@@ -132,7 +133,7 @@ function ExplorePage() {
               <div className="time-colour-overlay">
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <span>Explore →</span>
+                <span className="explore-card-cta">Explore <IconArrowRight size={16} /></span>
               </div>
             </Link>
           ))}
@@ -140,7 +141,7 @@ function ExplorePage() {
 
         <div className="explore-subheading">
           <h3>Themes</h3>
-          <a href="#popular-topics">View all →</a>
+          <a href="#popular-topics" className="explore-view-all">View all <IconArrowRight size={14} /></a>
         </div>
 
         <div className="theme-grid">
@@ -158,7 +159,7 @@ function ExplorePage() {
 
         <div className="explore-subheading">
           <h3>Collections</h3>
-          <a href="#collections">View all →</a>
+          <a href="#collections" className="explore-view-all">View all <IconArrowRight size={14} /></a>
         </div>
 
         <div className="collections-row" id="collections">
@@ -205,7 +206,7 @@ function ExplorePage() {
               <img src={topic.image} alt="" />
               <div className="popular-overlay">
                 <h3>{topic.title}</h3>
-                <span>Explore topic →</span>
+                <span className="explore-card-cta">Explore topic <IconArrowRight size={14} /></span>
               </div>
             </Link>
           ))}
