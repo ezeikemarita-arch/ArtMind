@@ -89,8 +89,8 @@ export function requireAdmin(request, response, next) {
 export function clearSessionCookie(response) {
   response.clearCookie(cookieName, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    secure: true,
     path: "/",
   });
 }
