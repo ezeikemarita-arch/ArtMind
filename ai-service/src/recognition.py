@@ -94,10 +94,19 @@ def palette_similarity(upload_colors, catalogue_colors):
 
 def build_recognition_result(connection, upload_colors, classification):
     paintings = connection.execute(
-        """SELECT p.id::text AS id, p.title, a.name AS artist_name,
-                  p.category, p.style, p.image_url, p.dominant_colors, p.popularity
+        """SELECT p.id::text AS id,
+                  p.title,
+                  a.name AS artist_name,
+                  p.category,
+                  p.style,
+                  p.image_url,
+                  p.dominant_colors,
+                  p.popularity
            FROM paintings p
            LEFT JOIN artists a ON a.id = p.artist_id
+           WHERE p.image_url IS NOT NULL
+             AND p.image_url <> ''
+             AND p.title IS NOT NULL
            ORDER BY p.popularity DESC, p.title ASC
            LIMIT 1000"""
     ).fetchall()
