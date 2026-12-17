@@ -4,10 +4,13 @@ import logging
 import os
 import re
 
+from flask import Blueprint
 from google import genai
 from google.genai import types
 
 logger = logging.getLogger(__name__)
+
+tagging_blueprint = Blueprint("tagging", __name__)
 
 MODEL_ID = "gemini-2.5-flash"
 
