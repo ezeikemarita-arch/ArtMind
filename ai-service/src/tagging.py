@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 tagging_blueprint = Blueprint("tagging", __name__)
 
-MODEL_ID = "gemini-2.5-flash"
+MODEL_ID = "gemini-3.5-flash-lite"
 CATEGORIES = [
     "Abstract",
     "Landscape",
