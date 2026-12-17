@@ -21,6 +21,7 @@ import { pool } from "./db/pool.js";
 import { uploadsDirectory } from "./config/uploads.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(cors({ origin: settings.clientOrigin, credentials: true }));
